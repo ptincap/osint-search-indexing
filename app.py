@@ -211,7 +211,6 @@ wikipedia.org
             st.caption("Hasil akan muncul bertahap selama pemeriksaan berjalan.")
             progress = st.progress(0)
             status_text = st.empty()
-            results_table = st.empty()
             results: list[dict[str, str]] = []
 
             for i, d in enumerate(domains, 1):
@@ -233,17 +232,11 @@ wikipedia.org
                     })
                 progress.progress(i / len(domains))
 
-                if i == 1 or i % 10 == 0 or i == len(domains):
-                    results_table.dataframe(
-                        results,
-                        width="stretch",
-                        hide_index=True,
-                    )
-
             status_text.text("Selesai memeriksa semua domain.")
 
             st.success(f"Selesai memproses {len(results)} domain.")
 
+            st.dataframe(results, width="stretch", hide_index=True)
             csv_bytes = build_csv(results)
             st.caption("File CSV sudah siap. Klik tombol berikut untuk mengunduhnya.")
             st.download_button(
