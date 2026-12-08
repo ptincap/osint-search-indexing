@@ -1,36 +1,34 @@
 # Cek Situs Terindeks Google (Streamlit)
 
-Aplikasi Streamlit untuk memeriksa apakah daftar domain terindeks Google dengan memeriksa `robots.txt` dan meta tag `noindex` pada halaman utama masing-masing domain. Hasil akhir tersedia sebagai tabel di UI dan dapat diunduh sebagai file CSV.
+Aplikasi Streamlit untuk memeriksa apakah daftar domain terindeks Google dengan memeriksa `robots.txt` dan meta tag `noindex` pada halaman utama masing-masing domain. Hasil tersedia sebagai tabel di UI dan dapat diunduh sebagai CSV.
 
 ## Prasyarat
 
-- Windows, Linux, atau macOS
-- Python 3.10 atau lebih (dikirim dengan installer [python.org](https://www.python.org/downloads/))
+- Windows 64-bit
+- **Tidak perlu** menginstal Python. Aplikasi membawa Python embedded di folder `python\`.
 
-## Setup
+## Setup (sekali saja)
 
-Jalankan salah satu dari berikut untuk membuat virtual environment dan menginstal dependensi:
-
-- Windows: `setup.bat`
-- Linux/macOS: `./setup.sh`
+Jalankan `setup.bat` untuk memasang dependensi ke Python embedded.
 
 ## Menjalankan aplikasi
 
-- Windows: `run.bat`
-- Linux/macOS: `./run.sh`
-
-Aplikasi akan berjalan di `http://localhost:8501`.
+Jalankan `run.bat`, lalu buka `http://localhost:8501` di browser.
 
 ## Struktur file
 
 - `app.py` — kode aplikasi Streamlit
 - `requirements.txt` — daftar dependensi
-- `setup.bat` / `setup.sh` — pembuatan virtual environment
-- `run.bat` / `run.sh` — menjalankan aplikasi
+- `python\` — Python embedded beserta dependensinya
+- `setup.bat` — memasang dependensi
+- `run.bat` — menjalankan aplikasi
 
 ## Cara pakai
 
-1. Buka aplikasi Streamlit.
-2. Unggah file teks (`.txt`) berisi daftar domain (satu domain per baris, baris mulai `#` diabaikan).
-3. Klik "Mulai Memeriksa".
-4. Setelah semua domain diperiksa, klik "Unduh Hasil (CSV)" untuk mengunduh hasil sebagai CSV (`hasil_cek_situs.csv`).
+1. Unggah file teks (`.txt`) berisi daftar domain (satu domain per baris; baris diawali `#` diabaikan).
+2. Klik "Mulai Memeriksa".
+3. Setelah selesai, klik "Unduh Hasil (CSV)".
+
+## Catatan portabilitas
+
+Folder `python\` berisi Python yang sudah lengkap dengan dependensi. Untuk memindahkan aplikasi, salin seluruh folder proyek (tanpa `.git`) ke komputer lain, lalu jalankan `run.bat`.

@@ -1,11 +1,11 @@
 @echo off
-rem Run the Streamlit app (Windows). Run setup.bat first.
+rem Jalankan aplikasi Streamlit menggunakan Python embedded di folder python\.
 setlocal
 cd /d "%~dp0"
 
-if not exist ".venv\Scripts\python.exe" (
-    echo Virtual environment belum tersedia. Jalankan setup.bat terlebih dahulu.
+if not exist "python\python.exe" (
+    echo Python embedded tidak ditemukan di folder python\.
     exit /b 1
 )
 
-".venv\Scripts\python.exe" -m streamlit run app.py %*
+"python\python.exe" -m streamlit run app.py %*

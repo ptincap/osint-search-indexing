@@ -1,9 +1,13 @@
-# Virtual environment (lokal, berisi path absolut sehingga tidak portabel)
+# Virtual environment lama (tidak dipakai lagi)
 indexinvenv/
 .venv/
 venv/
+
 __pycache__/
 *.pyc
 
 # Hasil keluaran
 hasil_cek_situs.csv
+
+#folder python embedded
+python
