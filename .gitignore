@@ -1,0 +1,9 @@
+# Virtual environment (lokal, berisi path absolut sehingga tidak portabel)
+indexinvenv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Hasil keluaran
+hasil_cek_situs.csv
