@@ -188,7 +188,7 @@ wikipedia.org
     uploaded = st.file_uploader("Unggah file daftar domain (.txt)", type=["txt"])
 
     if uploaded is not None:
-        file_content = uploaded.read().decode("utf-8")
+        file_content = uploaded.read().decode("utf-8-sig")
 
         domains = [
             line.strip()
@@ -201,10 +201,17 @@ wikipedia.org
             return
 
         st.info(f"Ditemukan {len(domains)} domain untuk diperiksa.")
+        st.caption(
+            "Domain diperiksa satu per satu. Untuk daftar besar, proses bisa memakan "
+            "waktu; hasil akan mulai muncul bertahap."
+        )
 
         if st.button("🚀 Mulai Memeriksa", type="primary"):
+            st.subheader("📊 Hasil Pemeriksaan")
+            st.caption("Hasil akan muncul bertahap selama pemeriksaan berjalan.")
             progress = st.progress(0)
             status_text = st.empty()
+            results_table = st.empty()
             results: list[dict[str, str]] = []
 
             for i, d in enumerate(domains, 1):
@@ -226,21 +233,25 @@ wikipedia.org
                     })
                 progress.progress(i / len(domains))
 
+                if i == 1 or i % 10 == 0 or i == len(domains):
+                    results_table.dataframe(
+                        results,
+                        width="stretch",
+                        hide_index=True,
+                    )
+
             status_text.text("Selesai memeriksa semua domain.")
 
             st.success(f"Selesai memproses {len(results)} domain.")
 
-            # Tampilkan hasil dalam tabel
-            st.subheader("📊 Hasil Pemeriksaan")
-            st.dataframe(results, use_container_width=True, hide_index=True)
-
-            # Tombol unduh CSV
             csv_bytes = build_csv(results)
+            st.caption("File CSV sudah siap. Klik tombol berikut untuk mengunduhnya.")
             st.download_button(
                 label="⬇️ Unduh Hasil (CSV)",
                 data=csv_bytes,
                 file_name=OUTPUT_FILE,
                 mime="text/csv",
+                on_click="ignore",
             )
 
 
